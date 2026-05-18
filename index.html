@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Entrenamiento Javier</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mi Plan Gym">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f0;color:#1a1a1a;line-height:1.6}
+header{background:#1a1a1a;color:white;padding:1.5rem 2rem}
+header h1{font-size:1.4rem;font-weight:700}
+header p{color:#aaa;font-size:0.85rem;margin-top:4px}
+.tabs{display:flex;background:#fff;border-bottom:2px solid #eee;position:sticky;top:0;z-index:10}
+.tab{flex:1;padding:0.875rem;text-align:center;cursor:pointer;font-weight:600;font-size:0.85rem;border-bottom:3px solid transparent;color:#666;transition:all 0.2s}
+.tab.active{border-bottom-color:#1a1a1a;color:#1a1a1a}
+.panel{display:none;padding:1.5rem;max-width:860px;margin:0 auto}
+.panel.active{display:block}
+.sec{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#888;margin:1.5rem 0 0.75rem;padding-bottom:6px;border-bottom:1px solid #eee}
+.card{background:white;border-radius:12px;border:1px solid #e5e5e5;margin-bottom:10px;overflow:hidden}
+.card.nuevo{border:2px solid #4a9a5c}
+.head{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;cursor:pointer}
+.num{width:28px;height:28px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#666;flex-shrink:0;margin-top:2px}
+.num.n{background:#d4edda;color:#155724}
+.info{flex:1}
+.name{font-size:14px;font-weight:700;color:#1a1a1a}
+.muscle{font-size:12px;color:#888;margin:2px 0 6px}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.p{font-size:11px;padding:2px 8px;border-radius:20px;background:#f0f0f0;color:#555}
+.p-pow{background:#fff3cd;color:#856404}
+.p-str{background:#d4edda;color:#155724}
+.p-cor{background:#d1ecf1;color:#0c5460}
+.p-new{background:#d4edda;color:#155724;font-weight:700}
+.chev{color:#ccc;font-size:1rem;flex-shrink:0;transition:transform .2s;margin-top:4px}
+.card.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 16px 14px;border-top:1px solid #f0f0f0}
+.card.open .body{display:block}
+.why{background:#f8f8f5;border-left:3px solid #1a1a1a;border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;color:#555;margin:10px 0;line-height:1.5}
+.why.g{background:#f0faf2;border-left-color:#4a9a5c;color:#1a4a26}
+.yt{display:inline-flex;align-items:center;gap:6px;background:#ff0000;color:white;padding:6px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;margin-top:6px}
+.yt:hover{background:#cc0000}
+.wks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+.wk{background:white;border-radius:10px;border:1px solid #e5e5e5;padding:12px}
+.wk.now{border:2px solid #1a1a1a}
+.wk-l{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.wk-t{font-size:13px;font-weight:700;margin-bottom:3px}
+.wk-d{font-size:11px;color:#888;line-height:1.4}
+.box{background:#f8f8f5;border-radius:10px;padding:12px 16px;font-size:13px;color:#555;margin-bottom:12px;line-height:1.5}
+.box.g{background:#f0faf2;color:#1a4a26;border:1px solid #b8ddc0}
+.box.w{background:#fff8e1;color:#856404}
+.cardio{background:#fff0f0;border:1px solid #ffd0d0;border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin-top:1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Plan Entrenamiento Javier — Fase 2 v2</h1>
+  <p>64 años · Hip thrust integrado · Sin peso muerto rumano · 4 semanas</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('prog',this)">📅 Progresion</div>
+  <div class="tab" onclick="show('dia-a',this)">🔵 Dia A — Maquinas</div>
+  <div class="tab" onclick="show('dia-b',this)">🟢 Dia B — Mancuernas</div>
+</div>
+
+<div id="prog" class="panel active">
+  <div class="box w">Esta semana empieza al 80% de tu carga habitual. Acabas de salir de un constipado.</div>
+  <div class="box g">✓ Cambio aplicado: Peso muerto rumano → Hip thrust. Mismo trabajo de gluteos e isquiotibiales, cero carga lumbar.</div>
+  <div class="wks">
+    <div class="wk now"><div class="wk-l">Semana 1 — ahora</div><div class="wk-t">Reactivacion</div><div class="wk-d">80% carga. Aprende el esquema nuevo.</div></div>
+    <div class="wk"><div class="wk-l">Semana 2</div><div class="wk-t">Consolidacion</div><div class="wk-d">Carga normal. Busca RIR 1-2 en todo.</div></div>
+    <div class="wk"><div class="wk-l">Semana 3</div><div class="wk-t">Sobrecarga</div><div class="wk-d">+5% donde RIR fue mayor de 2.</div></div>
+    <div class="wk"><div class="wk-l">Semana 4 — obligatoria</div><div class="wk-t">Descarga</div><div class="wk-d">2 series en vez de 3. Misma intensidad.</div></div>
+  </div>
+  <div class="box"><strong>RIR:</strong> Repeticiones que te quedan antes del fallo. RIR 2 = paras cuando te quedan 2 reps mas. Maximo estimulo sin riesgo articular.</div>
+  <div class="box"><strong>Semana ideal:</strong> Martes Dia A · Jueves o viernes Dia B · Fin de semana bici. Minimo 48h entre sesiones de gym.</div>
+</div>
+
+<div id="dia-a" class="panel">
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem">
+    <button onclick="showSem('s13',this)" style="padding:10px;border-radius:8px;border:2px solid #1a1a1a;background:#1a1a1a;color:white;font-weight:700;cursor:pointer;font-size:13px">Semanas 1 y 3</button>
+    <button onclick="showSem('s24',this)" style="padding:10px;border-radius:8px;border:2px solid #e5e5e5;background:white;color:#666;font-weight:700;cursor:pointer;font-size:13px">Semanas 2 y 4</button>
+  </div>
+
+  <div class="sec">Calentamiento — 8 min (ambas semanas)</div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">C1</div><div class="info"><div class="name">Bicicleta estatica suave</div><div class="muscle">Activacion cardiovascular general</div><div class="pills"><span class="p">3 min</span><span class="p">RPE 3-4</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Sube la temperatura muscular, lubrica articulaciones. Nunca te lo saltes.</div><a class="yt" href="https://www.youtube.com/watch?v=Nrq80mraSUo" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">C2</div><div class="info"><div class="name">Rotaciones de tronco de pie</div><div class="muscle">Movilidad columna toracica</div><div class="pills"><span class="p">10 cada lado</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">La columna toracica se vuelve rigida con la bici. Activarla previene compensaciones en lumbar y hombros.</div><a class="yt" href="https://youtu.be/5kwx1UU5exI" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">C3</div><div class="info"><div class="name">Equilibrio sobre una pierna</div><div class="muscle">Tobillo, cadera, propiocepcion</div><div class="pills"><span class="p">30 seg cada pierna</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Uno de los mejores indicadores de longevidad funcional. Hazlo descalzo si puedes.</div><a class="yt" href="https://youtu.be/T1WskPZ_Neg" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div id="s13">
+    <div class="sec" style="background:#fff3cd;color:#856404;padding:6px 10px;border-radius:6px;border:none">Semanas 1 y 3 — Plan base</div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A1</div><div class="info"><div class="name">Prensa 45° de pierna</div><div class="muscle">Cuadriceps, gluteos, isquiotibiales</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 10-12</span><span class="p">160 kg</span><span class="p">2 min</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Empuja fuerte y rapido arriba, baja lento 3 segundos. No bloquees las rodillas al final. 3 series — no 4.</div><a class="yt" href="https://www.youtube.com/watch?v=ch85L6ladCo" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A2</div><div class="info"><div class="name">Curl femoral sentado</div><div class="muscle">Isquiotibiales, parte trasera del muslo</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">37.5 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Equilibra la asimetria tipica del ciclista. Baja muy lento, nota el estiramiento en la parte trasera del muslo.</div><a class="yt" href="https://www.youtube.com/watch?v=btw83p9ffTU" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A3</div><div class="info"><div class="name">Press pecho inclinado en maquina</div><div class="muscle">Pectoral superior, triceps, hombro anterior</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 8-10</span><span class="p">25 kg</span><span class="p">2 min</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Mas seguro para el hombro que la barra. Ajusta el asiento para que los mangos queden a la altura media del pecho.</div><a class="yt" href="https://www.youtube.com/watch?v=XWf9iX4ppA4" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A4</div><div class="info"><div class="name">Remo neutro en maquina sentado</div><div class="muscle">Dorsal, romboides, trapecio medio, biceps</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">45-50 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Pecho apoyado — la lumbar no trabaja en absoluto. Compensa la postura encorvada de la bici. Aprieta omoplatos al final de cada rep.</div><a class="yt" href="https://www.youtube.com/watch?v=JtTusrYzAos" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A5</div><div class="info"><div class="name">Jalon frontal en polea alta</div><div class="muscle">Dorsal ancho, biceps, espalda alta</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 8-10</span><span class="p">55 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Construye la anchura de espalda. Inclinate ligeramente atras, lleva la barra a la clavicula, no al cuello.</div><a class="yt" href="https://www.youtube.com/watch?v=eSlKErmf5WU" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A6</div><div class="info"><div class="name">Elevaciones laterales en maquina</div><div class="muscle">Deltoides lateral, hombro</div><div class="pills"><span class="p">3 x 9-10</span><span class="p">27.5 kg</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Movimiento mas controlado que con mancuernas — ideal dado tu historial de hombro izquierdo. Recorrido completo.</div><a class="yt" href="https://www.youtube.com/watch?v=qMW1B73Zbk4" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A7</div><div class="info"><div class="name">Plancha frontal</div><div class="muscle">Core profundo, transverso, gluteos</div><div class="pills"><span class="p p-cor">CORE</span><span class="p">3 x 30-40 seg</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Estabiliza la columna sin flexionarla. Cuerpo recto de cabeza a talones, sin hundir las caderas.</div><a class="yt" href="https://www.youtube.com/watch?v=TnsqBqlwSxg" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A8</div><div class="info"><div class="name">Lever Biceps Curl — curl biceps en maquina</div><div class="muscle">Biceps, braquial</div><div class="pills"><span class="p p-str">BICEPS</span><span class="p">2-3 x 10-12</span><span class="p">Tu carga</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Aislamiento limpio de biceps en maquina — sin compensacion con la espalda. Muy seguro para el codo. Baja lento 3 segundos, siente el estiramiento abajo.</div><a class="yt" href="https://www.youtube.com/watch?v=HU2lghjU29Y" target="_blank">▶ Ver en YouTube</a></div></div>
+  </div>
+
+  <div id="s24" style="display:none">
+    <div class="sec" style="background:#d4edda;color:#155724;padding:6px 10px;border-radius:6px;border:none">Semanas 2 y 4 — Plan alternativo</div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A1</div><div class="info"><div class="name">Hack Squat</div><div class="muscle">Cuadriceps, gluteos, isquiotibiales</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 10-12</span><span class="p">70 kg</span><span class="p">2 min</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Mayor rango de movimiento que la prensa. Espalda apoyada en el respaldo en todo momento. Rodillas alineadas con los pies.</div><a class="yt" href="https://www.youtube.com/watch?v=ch85L6ladCo" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A2</div><div class="info"><div class="name">Curl femoral sentado</div><div class="muscle">Isquiotibiales, parte trasera del muslo</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">37.5 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Igual que las semanas 1 y 3. La cadena posterior de pierna se trabaja siempre en ambas semanas.</div><a class="yt" href="https://www.youtube.com/watch?v=btw83p9ffTU" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A3</div><div class="info"><div class="name">Seated Fly — apertura pecho en maquina</div><div class="muscle">Pectoral, hombro anterior</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 10-12</span><span class="p">65-67.5 kg</span><span class="p">2 min</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Cambia el estimulo del pecho respecto al press. El fly trabaja el pectoral en estiramiento — diferente angulo al press. Movimiento de abrazo controlado, sin bloquear los codos.</div><a class="yt" href="https://www.youtube.com/watch?v=XWf9iX4ppA4" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A4</div><div class="info"><div class="name">Remo sentado en maquina</div><div class="muscle">Dorsal, romboides, trapecio medio, biceps</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">45 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Mismo patron que las semanas 1 y 3. La espalda necesita tiron horizontal en cada sesion.</div><a class="yt" href="https://www.youtube.com/watch?v=JtTusrYzAos" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A5</div><div class="info"><div class="name">Jalon frontal en polea alta</div><div class="muscle">Dorsal ancho, biceps, espalda alta</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 8-10</span><span class="p">55 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Sin cambios — el jalon es fijo en ambas semanas. Tiron vertical obligatorio en cada sesion de espalda.</div><a class="yt" href="https://www.youtube.com/watch?v=eSlKErmf5WU" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A6</div><div class="info"><div class="name">Elevaciones laterales en maquina</div><div class="muscle">Deltoides lateral, hombro</div><div class="pills"><span class="p">3 x 9-10</span><span class="p">27.5 kg</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Sin cambios — hombro lateral fijo en ambas semanas.</div><a class="yt" href="https://www.youtube.com/watch?v=qMW1B73Zbk4" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A7</div><div class="info"><div class="name">Plancha frontal</div><div class="muscle">Core profundo, transverso, gluteos</div><div class="pills"><span class="p p-cor">CORE</span><span class="p">3 x 30-40 seg</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Sin cambios — core fijo en ambas semanas.</div><a class="yt" href="https://www.youtube.com/watch?v=TnsqBqlwSxg" target="_blank">▶ Ver en YouTube</a></div></div>
+    <div class="card"><div class="head" onclick="tog(this)"><div class="num">A8</div><div class="info"><div class="name">Lever Biceps Curl — curl biceps en maquina</div><div class="muscle">Biceps, braquial</div><div class="pills"><span class="p p-str">BICEPS</span><span class="p">2-3 x 10-12</span><span class="p">Tu carga</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Fijo en ambas semanas. Aislamiento limpio sin compensacion. Baja lento 3 segundos.</div><a class="yt" href="https://www.youtube.com/watch?v=HU2lghjU29Y" target="_blank">▶ Ver en YouTube</a></div></div>
+  </div>
+
+  <div class="cardio"><div style="font-size:1.5rem">🚴</div><div><strong>Cardio final — 12 min — RPE 5-6</strong><br><span style="font-size:13px;color:#666">Bicicleta estatica o eliptica. Zona donde mas se reduce el colesterol LDL malo y sube el HDL bueno.</span></div></div>
+</div>
+
+<div id="dia-b" class="panel">
+  <div class="box">Dia B — Mancuernas — Full body — 55 a 60 minutos</div>
+
+  <div class="sec">Calentamiento — 8 min</div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">C1</div><div class="info"><div class="name">Bicicleta estatica suave</div><div class="muscle">Activacion cardiovascular</div><div class="pills"><span class="p">3 min</span><span class="p">RPE 3-4</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Obligatorio siempre antes de cargar con peso libre.</div><a class="yt" href="https://www.youtube.com/watch?v=Nrq80mraSUo" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">C2</div><div class="info"><div class="name">Rotacion externa de hombro sin peso</div><div class="muscle">Manguito rotador, hombro izquierdo</div><div class="pills"><span class="p">10 cada lado</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Activacion especifica para tu hombro izquierdo antes del press. Hazlo siempre en este dia sin excepcion.</div><a class="yt" href="https://youtube.com/shorts/mq-N4krsglU" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num n">C3</div><div class="info"><div class="name">Puente de cadera en suelo sin peso</div><div class="muscle">Activacion gluteo antes del hip thrust</div><div class="pills"><span class="p">10 reps lentas</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why g">Preparacion especifica para el hip thrust. Despierta el gluteo antes de cargarlo. Muchas personas tienen el gluteo inhibido por pasar horas sentadas — este ejercicio lo activa primero.</div><a class="yt" href="https://youtube.com/shorts/Cxp6D7LEqjM" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div class="sec">Bloque potencia — sube explosivo, baja 3 segundos</div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B1</div><div class="info"><div class="name">Sentadilla goblet con mancuerna</div><div class="muscle">Cuadriceps, gluteos, core, isquiotibiales</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 8</span><span class="p">20 kg</span><span class="p">2 min</span><span class="p">RPE 7-8</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">La sentadilla mas segura para la espalda. Mancuerna contra el pecho. Baja lento 3 seg, sube explosivo. Rodillas hacia afuera.</div><a class="yt" href="https://www.youtube.com/watch?v=5HHITKuLxUs" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B2</div><div class="info"><div class="name">Press de mancuernas inclinado</div><div class="muscle">Pectoral superior, triceps, hombro anterior</div><div class="pills"><span class="p p-pow">POTENCIA</span><span class="p">3 x 8</span><span class="p">14 kg/mano</span><span class="p">2 min</span><span class="p">RPE 7-8</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Banco 30-45 grados. Cada brazo independiente. Si notas inestabilidad en el hombro izquierdo, baja a 12 kg.</div><a class="yt" href="https://www.youtube.com/watch?v=9fy0A5xWsgk" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div class="sec">Bloque fuerza — bajada controlada 2-3 segundos</div>
+
+  <div class="card nuevo"><div class="head" onclick="tog(this)"><div class="num n">B3</div><div class="info"><div class="name">Hip thrust con mancuerna <span class="p p-new" style="margin-left:6px">NUEVO</span></div><div class="muscle">Gluteos, isquiotibiales — sin carga lumbar</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">20-24 kg</span><span class="p">90 seg</span><span class="p">RPE 7</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why g">Sustituye al peso muerto rumano. La espalda va apoyada en un banco — la zona lumbar no recibe carga. Es el ejercicio de gluteo mas efectivo y seguro despues de los 40.<br><br>Como hacerlo: sienta la parte alta de la espalda en el banco, mancuerna sobre las caderas sujetandola con las manos, pies apoyados en el suelo. Empuja el suelo con los talones y sube las caderas hasta que el cuerpo forme una linea recta. Aprieta el gluteo 1 segundo arriba. Baja lento.</div><a class="yt" href="https://youtube.com/shorts/Cxp6D7LEqjM" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B4</div><div class="info"><div class="name">Remo con mancuerna — un brazo apoyado</div><div class="muscle">Dorsal, romboides, biceps, trapecio</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10 cada lado</span><span class="p">20 kg</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Apoyas una mano en el banco, espalda paralela al suelo. Codo pegado al cuerpo, siente la espalda trabajar, no el biceps.</div><a class="yt" href="https://www.youtube.com/watch?v=I8-nqk81gwI" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B5</div><div class="info"><div class="name">Press Arnold</div><div class="muscle">Los 3 haces del hombro, triceps</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 10-12</span><span class="p">14 kg/mano</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Palmas hacia ti al empezar, hacia afuera al terminar. Esa rotacion activa los 3 haces del hombro en un solo ejercicio. Movimiento fluido.</div><a class="yt" href="https://youtu.be/Tux8PGVa9wQ" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B6</div><div class="info"><div class="name">Zancadas con mancuernas</div><div class="muscle">Cuadriceps, gluteos, equilibrio, core</div><div class="pills"><span class="p p-str">FUERZA</span><span class="p">3 x 8 cada pierna</span><span class="p">12 kg/mano</span><span class="p">90 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Paso largo adelante, bajas hasta que la rodilla trasera casi toca el suelo. Torso recto. Rodilla delantera no pasa la punta del pie.</div><a class="yt" href="https://www.youtube.com/watch?v=6SfmtrsF8wQ" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div class="sec">Accesorios y core</div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B7</div><div class="info"><div class="name">Lever Seated Dip — triceps en maquina</div><div class="muscle">Triceps, pectoral inferior</div><div class="pills"><span class="p p-str">TRICEPS</span><span class="p">2-3 x 10-12</span><span class="p">Tu carga</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Aislamiento de triceps en maquina sentado — muy seguro para el codo dado tu historial. Pecho apoyado, movimiento guiado. Baja lento 2-3 segundos, extiende completamente arriba.</div><a class="yt" href="https://www.youtube.com/watch?v=HU2lghjU29Y" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B8</div><div class="info"><div class="name">Curl de biceps con mancuernas</div><div class="muscle">Biceps, parte delantera del brazo</div><div class="pills"><span class="p">2 x 12</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">Refuerza los tendones del codo. Baja muy lento 3 segundos, sin balancear el cuerpo.</div><a class="yt" href="https://www.youtube.com/watch?v=HU2lghjU29Y" target="_blank">▶ Ver en YouTube</a></div></div>
+  <div class="card"><div class="head" onclick="tog(this)"><div class="num">B9</div><div class="info"><div class="name">Bird dog — perro pajaro</div><div class="muscle">Core profundo, gluteo, lumbar, equilibrio</div><div class="pills"><span class="p p-cor">CORE</span><span class="p">3 x 10 cada lado</span><span class="p">60 seg</span></div></div><div class="chev">▼</div></div><div class="body"><div class="why">A 4 patas, extiendes brazo derecho y pierna izquierda al mismo tiempo manteniendo la espalda horizontal. El ejercicio de core mas recomendado en fisioterapia lumbar.</div><a class="yt" href="https://youtube.com/shorts/Tjo5oYHoS8M" target="_blank">▶ Ver en YouTube</a></div></div>
+
+  <div class="cardio"><div style="font-size:1.5rem">🚴</div><div><strong>Cardio final — 12 min — RPE 5-6</strong><br><span style="font-size:13px;color:#666">Bicicleta estatica o eliptica. Si saliste en bici exterior mas de 1 hora, puedes reducirlo a 8 minutos.</span></div></div>
+</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function tog(h){h.parentElement.classList.toggle('open')}
+function showSem(id,btn){
+  document.getElementById('s13').style.display = id==='s13'?'block':'none';
+  document.getElementById('s24').style.display = id==='s24'?'block':'none';
+  document.querySelectorAll('#dia-a button').forEach(b=>{
+    b.style.background=b===btn?'#1a1a1a':'white';
+    b.style.color=b===btn?'white':'#666';
+    b.style.borderColor=b===btn?'#1a1a1a':'#e5e5e5';
+  });
+}
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/plan-javier/sw.js');
+}
+</script>
+</body>
+</html>
